@@ -1,0 +1,42 @@
+# LuBella AI Marketing Manager — Cloudflare Pages configuration
+#
+# PRIMARY DEPLOYMENT METHOD: GitHub integration
+#   1. Push code to GitHub (main branch)
+#   2. Connect repo to Cloudflare Pages (zero config — detects Next.js automatically)
+#   3. Set environment variables in Cloudflare Pages dashboard
+#   4. Cloudflare builds and deploys on every push
+#
+# ALTERNATIVE: CLI deployment with wrangler
+#   Requires upgrading Next.js to >=14.3.0 (peer dep of @cloudflare/next-on-pages)
+#   Then: wrangler pages deploy .next --project-name lubella-marketing
+
+name = "lubella-marketing"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[pages]
+# Build output directory for wrangler pages deploy
+# (GitHub integration auto-detects Next.js and sets this automatically)
+build_output = ".next"
+
+[env.production]
+# Environment variables are set in Cloudflare Pages dashboard:
+#   Settings → Environment variables (plain-text)
+#   Settings → Functions → Secrets (encrypted)
+#
+# Required variables:
+#   NEXT_PUBLIC_SUPABASE_URL
+#   NEXT_PUBLIC_SUPABASE_ANON_KEY
+#   MANAGEMENT_APP_URL
+#   MANAGEMENT_APP_ANON_KEY   (secret)
+#   GEMINI_API_KEY            (secret)
+#   ENCRYPTION_KEY            (secret)
+#   CRON_SECRET               (secret)
+#   META_WEBHOOK_VERIFY_TOKEN (secret)
+
+[vault]
+# Secrets are set via: wrangler secret put <NAME>
+#   ENCRYPTION_KEY, GEMINI_API_KEY, CRON_SECRET, MANAGEMENT_APP_ANON_KEY
+
+[observability]
+enabled = true

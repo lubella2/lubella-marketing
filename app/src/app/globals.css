@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-deep: 139 28 98;
+    --brand-blush: 233 216 227;
+    --brand-soft: 245 238 242;
+    --brand-line: 217 195 205;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-md text-white bg-brand-deep hover:bg-brand-deep/90 transition focus:outline-none focus:ring-2 focus:ring-brand-deep focus:ring-offset-2 disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-md border border-brand-line text-brand-deep bg-transparent hover:bg-brand-blush transition focus:outline-none focus:ring-2 focus:ring-brand-deep focus:ring-offset-2 disabled:opacity-50;
+  }
+  .input-field {
+    @apply block w-full px-3 py-2 text-sm border border-slate-300 rounded-md bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-deep focus:border-brand-deep disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-brand-line p-6 shadow-sm;
+  }
+  .stat-card {
+    @apply card p-4;
+  }
+  .section-title {
+    @apply text-2xl font-display font-bold text-slate-900 tracking-tight mb-1;
+  }
+  .section-subtitle {
+    @apply text-sm text-slate-500 mb-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
